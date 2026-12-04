@@ -87,4 +87,3 @@ class Board {
     return true;
   }
 }
-
