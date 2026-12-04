@@ -1,18 +1,32 @@
-// Bulat Urmeyev, Ivan Montano, Milo Jones
+//Ivan Montano
 
-Game game;
+GameManager gameManager;
 
 void setup() {
-  size(300, 300);
+  size(600, 600);
+  textAlign(CENTER, CENTER);
   imageMode(CENTER);
-  game = new Game();
+  gameManager = new GameManager();
 }
 
 void draw() {
   background(255);
-  game.display();
+  gameManager.display();
 }
 
 void mousePressed() {
-  game.makeMove(mouseX / 100, mouseY / 100);
+  if (gameManager.screen.equals("welcome")) {
+    if (mouseY < height / 2) {
+      gameManager.startGame(3, 3);
+    } else {
+      gameManager.startGame(8, 4);
+    }
+  } else if (gameManager.screen.equals("playing")) {
+    int col = mouseX / gameManager.board.cellSize;
+    int row = mouseY / gameManager.board.cellSize;
+    gameManager.makeMove(col, row);
+  } else if (gameManager.screen.equals("win")) {
+    gameManager.showWelcome();
+  }
 }
+
