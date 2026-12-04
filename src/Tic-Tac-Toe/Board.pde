@@ -1,3 +1,5 @@
+//Bulat Urmeyev
+
 class Board {
   int boardSize;
   int winLength;
