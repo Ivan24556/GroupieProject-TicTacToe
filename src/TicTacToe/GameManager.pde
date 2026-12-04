@@ -18,12 +18,15 @@ class GameManager {
   }
 
   void display() {
+    background(#3C9AD3);
+    textSize(20);
     if (screen.equals("welcome")) {
       drawWelcomeScreen();
     } else if (screen.equals("playing")) {
       board.display();
     } else if (screen.equals("win")) {
       drawWinScreen();
+      
     }
   }
 
@@ -32,20 +35,24 @@ class GameManager {
     textSize(32);
     text("Choose Board Size", width / 2, 100);
 
-    fill(230);
+    fill(#FFFFFF);
     rect(150, 170, 300, 90);
     fill(0);
     textSize(24);
     text("3 x 3 (3 to win)", width / 2, 215);
 
-    fill(230);
+    fill(#FFFFFF);
     rect(150, 320, 300, 90);
     fill(0);
     text("8 x 8 (4 to win)", width / 2, 365);
   }
+  void drawPlayingScreen() {
+    fill(#52F092);
+  }
 
   void drawWinScreen() {
-    fill(0);
+    background(#C2E8E8);
+    fill(#040D0D);
     textSize(36);
     if (winner != ' ') {
       text(winner + " Wins!", width / 2, 240);
