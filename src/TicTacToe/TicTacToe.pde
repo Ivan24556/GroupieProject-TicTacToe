@@ -29,4 +29,3 @@ void mousePressed() {
     gameManager.showWelcome();
   }
 }
-
