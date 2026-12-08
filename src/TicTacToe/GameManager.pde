@@ -22,7 +22,8 @@ class GameManager {
     textSize(20);
     if (screen.equals("welcome")) {
       drawWelcomeScreen();
-    } else if (screen.equals("playing")) {
+    } else if (screen.equals("playing")){
+      background(#FFFFFF);
       board.display();
     } else if (screen.equals("win")) {
       drawWinScreen();
