@@ -4,7 +4,7 @@ class GameManager {
   Board board;
   char currentTurn = 'X';
   char winner = ' ';
-  String screen = "welcome"; // "welcome", "playing", or "win"
+  String screen = "welcome";
 
   void startGame(int size, int winCount) {
     board = new Board(size, winCount);
@@ -27,7 +27,6 @@ class GameManager {
       board.display();
     } else if (screen.equals("win")) {
       drawWinScreen();
-      
     }
   }
 
@@ -46,6 +45,8 @@ class GameManager {
     rect(150, 320, 300, 90);
     fill(0);
     text("8 x 8 (4 to win)", width / 2, 365);
+    textSize(20);
+    text("By: Bulat, Ivan, Milo", 300,550);
   }
   void drawPlayingScreen() {
     fill(#52F092);
