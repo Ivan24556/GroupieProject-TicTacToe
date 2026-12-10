@@ -36,6 +36,7 @@ class GameManager {
     text("Choose Board Size", width / 2, 100);
 
     fill(#FFFFFF);
+    strokeWeight(3);
     rect(150, 170, 300, 90);
     fill(0);
     textSize(24);
