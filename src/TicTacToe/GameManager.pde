@@ -6,6 +6,7 @@ class GameManager {
   char winner = ' ';
   String screen = "welcome";
 
+  // Creates a new Board with the chosen size and win length, resets turn and winner state, and switches to "playing".
   void startGame(int size, int winCount) {
     board = new Board(size, winCount);
     currentTurn = 'X';
@@ -13,10 +14,12 @@ class GameManager {
     screen = "playing";
   }
 
+  // Sets the active screen state back to "welcome".
   void showWelcome() {
     screen = "welcome";
   }
 
+  // Draws the background and delegates rendering to the active screen handler ("welcome", "playing", or "win").
   void display() {
     background(#3C9AD3);
     textSize(20);
@@ -30,6 +33,7 @@ class GameManager {
     }
   }
 
+  // Renders the title, board-size selection buttons (3x3 and 8x8), and creator credits on the welcome screen.
   void drawWelcomeScreen() {
     fill(0);
     textSize(32);
@@ -49,10 +53,13 @@ class GameManager {
     textSize(20);
     text("By: Bulat, Ivan, Milo", 300,550);
   }
+
+  // Sets the fill color to light green (#52F092); currently unused during gameplay rendering.
   void drawPlayingScreen() {
     fill(#52F092);
   }
 
+  // Displays the end-of-game screen announcing the winning player or a draw and prompting a click to return home.
   void drawWinScreen() {
     background(#C2E8E8);
     fill(#040D0D);
@@ -67,6 +74,7 @@ class GameManager {
     text("Click anywhere for welcome screen", width / 2, 330);
   }
 
+  // Attempts to place currentTurn at (col, row), checks for a win or draw, and alternates turns if the game continues.
   void makeMove(int col, int row) {
     if (board.placeMark(col, row, currentTurn)) {
       if (board.checkWin(currentTurn)) {
