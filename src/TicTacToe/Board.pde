@@ -8,6 +8,7 @@ class Board {
   PImage xImage;
   PImage oImage;
 
+  // Initializes the board dimensions, win streak length, cell pixel size, empty cell grid, and X/O images.
   Board(int size, int winCount) {
     boardSize = size;
     winLength = winCount;
@@ -17,45 +18,48 @@ class Board {
     oImage = loadImage("o.png");
   }
 
+  // Draws the grid lines across the canvas and renders 'X' or 'O' images centered inside occupied cells.
   void display() {
     stroke(0);
     strokeWeight(3);
-    for (int i = 1; i < boardSize; i++) {
-      line(i * cellSize, 0, i * cellSize, height);
-      line(0, i * cellSize, width, i * cellSize);
+    for (int lineIndex = 1; lineIndex < boardSize; lineIndex++) {
+      line(lineIndex * cellSize, 0, lineIndex * cellSize, height);
+      line(0, lineIndex * cellSize, width, lineIndex * cellSize);
     }
 
-    for (int r = 0; r < boardSize; r++) {
-      for (int c = 0; c < boardSize; c++) {
-        float x = c * cellSize + cellSize / 2.0;
-        float y = r * cellSize + cellSize / 2.0;
+    for (int row = 0; row < boardSize; row++) {
+      for (int col = 0; col < boardSize; col++) {
+        float centerX = col * cellSize + cellSize / 2.0;
+        float centerY = row * cellSize + cellSize / 2.0;
         float markSize = cellSize * 0.65;
 
-        if (cells[r][c] == 'X') {
-          image(xImage, x, y, markSize, markSize);
-        } else if (cells[r][c] == 'O') {
-          image(oImage, x, y, markSize, markSize);
+        if (cells[row][col] == 'X') {
+          image(xImage, centerX, centerY, markSize, markSize);
+        } else if (cells[row][col] == 'O') {
+          image(oImage, centerX, centerY, markSize, markSize);
         }
       }
     }
   }
 
-  boolean placeMark(int c, int r, char player) {
-    if (c >= 0 && c < boardSize && r >= 0 && r < boardSize && cells[r][c] == '\0') {
-      cells[r][c] = player;
+  // Places player's mark at column c and row r if within bounds and currently empty ('\0'), returning true on success.
+  boolean placeMark(int col, int row, char player) {
+    if (col >= 0 && col < boardSize && row >= 0 && row < boardSize && cells[row][col] == '\0') {
+      cells[row][col] = player;
       return true;
     }
     return false;
   }
 
-  boolean checkWin(char p) {
-    int[] dRow = {0, 1, 1, 1};
-    int[] dCol = {1, 0, 1, -1};
+  // Checks every cell across four directions (right, down, down-right, down-left) to see if player p has a winning line.
+  boolean checkWin(char player) {
+    int[] rowStepOffsets = {0, 1, 1, 1};
+    int[] colStepOffsets = {1, 0, 1, -1};
 
-    for (int r = 0; r < boardSize; r++) {
-      for (int c = 0; c < boardSize; c++) {
-        for (int dir = 0; dir < 4; dir++) {
-          if (hasLineFrom(r, c, dRow[dir], dCol[dir], p)) {
+    for (int row = 0; row < boardSize; row++) {
+      for (int col = 0; col < boardSize; col++) {
+        for (int dirIndex = 0; dirIndex < 4; dirIndex++) {
+          if (hasLineFrom(row, col, rowStepOffsets[dirIndex], colStepOffsets[dirIndex], player)) {
             return true;
           }
         }
@@ -64,24 +68,26 @@ class Board {
     return false;
   }
 
-  boolean hasLineFrom(int r, int c, int stepR, int stepC, char p) {
-    for (int i = 0; i < winLength; i++) {
-      int nr = r + i * stepR;
-      int nc = c + i * stepC;
-      if (nr < 0 || nr >= boardSize || nc < 0 || nc >= boardSize) {
+  // Steps winLength spaces from (r, c) along (stepR, stepC) and returns true only if all stay in bounds and match p.
+  boolean hasLineFrom(int startRow, int startCol, int rowStep, int colStep, char player) {
+    for (int step = 0; step < winLength; step++) {
+      int checkRow = startRow + step * rowStep;
+      int checkCol = startCol + step * colStep;
+      if (checkRow < 0 || checkRow >= boardSize || checkCol < 0 || checkCol >= boardSize) {
         return false;
       }
-      if (cells[nr][nc] != p) {
+      if (cells[checkRow][checkCol] != player) {
         return false;
       }
     }
     return true;
   }
 
+  // Scans all cells and returns true if no empty ('\0') spaces remain on the board.
   boolean isFull() {
-    for (int r = 0; r < boardSize; r++) {
-      for (int c = 0; c < boardSize; c++) {
-        if (cells[r][c] == '\0') return false;
+    for (int row = 0; row < boardSize; row++) {
+      for (int col = 0; col < boardSize; col++) {
+        if (cells[row][col] == '\0') return false;
       }
     }
     return true;
