@@ -35,7 +35,8 @@ class Board {
 
         if (cells[row][col] == 'X') {
           image(xImage, centerX, centerY, markSize, markSize);
-        } else if (cells[row][col] == 'O') {
+        }
+        if (cells[row][col] == 'O') {
           image(oImage, centerX, centerY, markSize, markSize);
         }
       }
@@ -44,24 +45,31 @@ class Board {
 
   // Places player's mark at column c and row r if within bounds and currently empty ('\0'), returning true on success.
   boolean placeMark(int col, int row, char player) {
-    if (col >= 0 && col < boardSize && row >= 0 && row < boardSize && cells[row][col] == '\0') {
-      cells[row][col] = player;
-      return true;
+    if (col < 0 || col >= boardSize || row < 0 || row >= boardSize) {
+      return false;
     }
-    return false;
+    if (cells[row][col] != '\0') {
+      return false;
+    }
+    cells[row][col] = player;
+    return true;
   }
 
   // Checks every cell across four directions (right, down, down-right, down-left) to see if player p has a winning line.
   boolean checkWin(char player) {
-    int[] rowStepOffsets = {0, 1, 1, 1};
-    int[] colStepOffsets = {1, 0, 1, -1};
-
     for (int row = 0; row < boardSize; row++) {
       for (int col = 0; col < boardSize; col++) {
-        for (int dirIndex = 0; dirIndex < 4; dirIndex++) {
-          if (hasLineFrom(row, col, rowStepOffsets[dirIndex], colStepOffsets[dirIndex], player)) {
-            return true;
-          }
+        if (hasLineFrom(row, col, 0, 1, player)) {
+          return true;
+        }
+        if (hasLineFrom(row, col, 1, 0, player)) {
+          return true;
+        }
+        if (hasLineFrom(row, col, 1, 1, player)) {
+          return true;
+        }
+        if (hasLineFrom(row, col, 1, -1, player)) {
+          return true;
         }
       }
     }
@@ -87,7 +95,9 @@ class Board {
   boolean isFull() {
     for (int row = 0; row < boardSize; row++) {
       for (int col = 0; col < boardSize; col++) {
-        if (cells[row][col] == '\0') return false;
+        if (cells[row][col] == '\0') {
+          return false;
+        }
       }
     }
     return true;
