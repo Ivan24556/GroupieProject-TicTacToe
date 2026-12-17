@@ -25,7 +25,7 @@ class GameManager {
     textSize(20);
     if (screen.equals("welcome")) {
       drawWelcomeScreen();
-    } else if (screen.equals("playing")){
+    } else if (screen.equals("playing")) {
       background(#FFFFFF);
       board.display();
     } else if (screen.equals("win")) {
@@ -76,7 +76,8 @@ class GameManager {
 
   // Attempts to place currentTurn at (col, row), checks for a win or draw, and alternates turns if the game continues.
   void makeMove(int col, int row) {
-    if (board.placeMark(col, row, currentTurn)) {
+    boolean moved = board.placeMark(col, row, currentTurn);
+    if (moved) {
       if (board.checkWin(currentTurn)) {
         winner = currentTurn;
         screen = "win";
@@ -84,7 +85,11 @@ class GameManager {
         winner = ' ';
         screen = "win";
       } else {
-        currentTurn = (currentTurn == 'X') ? 'O' : 'X';
+        if (currentTurn == 'X') {
+          currentTurn = 'O';
+        } else {
+          currentTurn = 'X';
+        }
       }
     }
   }
